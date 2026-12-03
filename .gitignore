@@ -23,3 +23,6 @@ docs/GFViewer_*.pptx
 
 # local scratch
 out/
+
+# nrp-mcp run records (local)
+.nrp/
