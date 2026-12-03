@@ -3,7 +3,7 @@ channels:
   - conda-forge
   - bioconda
 dependencies:
-  - python>=3.8
+  - python>=3.9
   - biopython>=1.80
   - matplotlib-base>=3.6
   - pandas>=1.5

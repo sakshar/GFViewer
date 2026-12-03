@@ -31,7 +31,7 @@ with `pip` and driving it from the terminal.
 
 | | |
 |---|---|
-| **Python** | 3.8 – 3.12 (CPython) |
+| **Python** | 3.9 – 3.12 (CPython) |
 | **pip** | 21.3 or newer (`python -m pip install --upgrade pip`) |
 | **OS** | Linux, macOS, Windows |
 | **Compiler** | none — every dependency installs from a pre-built wheel |

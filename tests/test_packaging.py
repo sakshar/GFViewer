@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 try:  # py311+
     import tomllib as _toml
-except ModuleNotFoundError:  # py38-310
+except ModuleNotFoundError:  # py39-310
     try:
         import tomli as _toml
     except ModuleNotFoundError:  # pragma: no cover - only if the parser is absent
