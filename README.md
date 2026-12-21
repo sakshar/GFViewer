@@ -103,6 +103,13 @@ section of the Help page for the column-by-column layout of each file.
 
 ## Web portal
 
+**Try it live** — no install required:
+[gfviewer.cs.ucr.edu](https://gfviewer.cs.ucr.edu) &middot;
+[gfviewer.nrp-nautilus.io](https://gfviewer.nrp-nautilus.io) (mirror on
+[NRP Nautilus](https://nationalresearchplatform.org/nautilus/))
+
+To run it yourself:
+
 ```bash
 # development
 python flaskapp.py                       # http://localhost:5001
@@ -151,4 +158,5 @@ pytest -q
 ## Citation
 
 Chakravarty S. & Lonardi S. *Visualizing multigene families with GFViewer.*
+Bioinformatics Advances (accepted). https://doi.org/10.1093/bioadv/vbag358
 Development supported by NIH grant 1-R01-AI169543-01 and NSF grant IIS-2444456, both to SL.
