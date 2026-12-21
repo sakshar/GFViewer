@@ -23,6 +23,17 @@ def _client_ip(req):
     return req.remote_addr or "-"
 
 
+# Kubernetes readiness/liveness probes (and similar infra health checks) hit
+# "/" on a fixed interval forever -- that's not a visitor, so keep them out of
+# the usage counters entirely.
+_PROBE_USER_AGENTS = ("kube-probe/", "GoogleHC/", "ELB-HealthChecker/")
+
+
+def _is_probe(req):
+    ua = req.headers.get("User-Agent", "")
+    return ua.startswith(_PROBE_USER_AGENTS)
+
+
 def create_app(config=None):
     app = Flask(__name__, static_folder="../static", template_folder="../templates")
     app.config.from_object(Config())
@@ -53,7 +64,8 @@ def create_app(config=None):
             if (request.method == "GET"
                     and response.status_code == 200
                     and (response.mimetype or "").startswith("text/html")
-                    and not request.path.startswith(("/static", "/api"))):
+                    and not request.path.startswith(("/static", "/api"))
+                    and not _is_probe(request)):
                 usage.record_page(request.path)
                 usage.record_visit(_client_ip(request),
                                    request.headers.get("User-Agent", ""))

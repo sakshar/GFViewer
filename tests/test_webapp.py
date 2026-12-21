@@ -304,6 +304,19 @@ def test_usage_monitor(client):
     assert client.get("/api/stats").get_json()["totals"]["downloads"] == before + 1
 
 
+def test_usage_monitor_ignores_health_check_probes(client):
+    before = client.get("/api/stats").get_json()["totals"]["page_views"]
+    client.get("/", headers={"User-Agent": "kube-probe/1.35"})
+    client.get("/", headers={"User-Agent": "GoogleHC/1.0"})
+    client.get("/", headers={"User-Agent": "ELB-HealthChecker/2.0"})
+    after = client.get("/api/stats").get_json()["totals"]["page_views"]
+    assert after == before
+
+    client.get("/")
+    bumped = client.get("/api/stats").get_json()["totals"]["page_views"]
+    assert bumped == before + 1
+
+
 def test_usage_stats_token_gate(tmp_path):
     app = create_app({"DATA_DIR": str(tmp_path / "jobs"), "WORKERS": 1,
                       "SECRET_KEY": "test", "STATS_TOKEN": "s3cret"})
